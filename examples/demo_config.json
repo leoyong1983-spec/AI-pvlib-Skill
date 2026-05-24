@@ -1,0 +1,20 @@
+{
+  "latitude": 31.2304,
+  "longitude": 121.4737,
+  "timezone": "Asia/Shanghai",
+  "start": "2026-06-01",
+  "periods": 48,
+  "frequency": "1h",
+  "altitude": 4.0,
+  "surface_tilt": 25.0,
+  "surface_azimuth": 180.0,
+  "pdc0": 1000000.0,
+  "gamma_pdc": -0.003,
+  "temp_air": 25.0,
+  "wind_speed": 1.0,
+  "data_source": "clear_sky_baseline",
+  "data_classification": "synthetic_demo_data",
+  "output_csv": "_scratch/acceptance/pvlib_handoff_demo.csv",
+  "result_json": "_scratch/acceptance/pvlib_result.json",
+  "validation_json": "_scratch/acceptance/validation_summary.json"
+}

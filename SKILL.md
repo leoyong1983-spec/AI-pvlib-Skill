@@ -41,9 +41,39 @@ For parameter sweeps, vary one design surface at a time unless the user asks for
 
 ## Bundled Resources
 
+- `scripts/requirements-pvlib.txt`: minimal runtime dependency set for isolated review or acceptance runs.
 - `scripts/pvlib_smoke.py`: verify that `pvlib` imports and a minimal ModelChain run completes.
-- `scripts/export_pvlib_handoff.py`: generate a compact PV generation CSV using clear-sky weather and PVWatts-style assumptions.
+- `scripts/export_pvlib_handoff.py`: generate a compact PV generation CSV plus `pvlib_result.json` and `validation_summary.json` using clear-sky weather and PVWatts-style assumptions.
+- `scripts/readiness_check.py`: verify required files, JSON resources, Python packages, labels, and failure contract before a full run.
+- `scripts/run_acceptance.py`: run the demo config end to end and verify CSV contract, JSON artifacts, and public-safe output.
+- `scripts/public_safe_check.py`: scan public artifacts for local absolute path leaks.
+- `schemas/input_schema.json`: JSON contract for demo and runner config inputs.
+- `schemas/output_schema.json`: JSON contract for the machine-readable result artifact.
+- `examples/demo_config.json`: public-safe Shanghai demo using clear-sky synthetic baseline data.
 - `references/handoff_interfaces.md`: read when handing PV output to PySAM, REopt, storage dispatch, or custom optimization.
+- `references/failure_contract.md`: read when mapping readiness, model, output, and safety failures to stable categories.
+
+## Readiness And Acceptance
+
+For review-stage hardening, run:
+
+```powershell
+python -m pip install -r scripts\requirements-pvlib.txt
+python scripts\readiness_check.py --output _scratch\acceptance\readiness_summary.json
+python scripts\run_acceptance.py
+```
+
+The acceptance run must produce ignored scratch artifacts:
+
+```text
+_scratch/acceptance/pvlib_handoff_demo.csv
+_scratch/acceptance/pvlib_result.json
+_scratch/acceptance/validation_summary.json
+_scratch/acceptance/public_safe_summary.json
+_scratch/acceptance/acceptance_summary.json
+```
+
+Generated demo artifacts must be labeled as `data_source=clear_sky_baseline` and `data_classification=synthetic_demo_data`.
 
 ## Output Contract
 
@@ -54,6 +84,15 @@ timestamp, ghi, dni, dhi, temp_air, wind_speed, poa_global, p_dc, p_ac
 ```
 
 Use watts for instantaneous power, Wh or kWh for interval energy only when explicitly derived, degrees for angles, Celsius for temperature, and m/s for wind speed. Include timezone information in `timestamp`.
+
+For machine-readable review, include a sidecar `pvlib_result.json` matching `schemas/output_schema.json`, and a `validation_summary.json` with output-contract checks.
+
+Stable failure categories are:
+
+```text
+missing_dependency, invalid_site, invalid_timezone, invalid_timeseries,
+invalid_geometry, modelchain_error, output_contract_error, path_leak, runtime_error
+```
 
 ## Reporting
 

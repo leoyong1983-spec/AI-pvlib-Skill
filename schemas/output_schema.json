@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/leoyong1983-spec/AI-pvlib-Skill/schemas/output_schema.json",
+  "title": "AI pvlib result artifact",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "status",
+    "data_source",
+    "data_classification",
+    "pvlib_version",
+    "csv_columns",
+    "row_count",
+    "site",
+    "timeseries",
+    "assumptions",
+    "metrics",
+    "outputs",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "status": {"enum": ["ok", "error"]},
+    "failure_category": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "missing_dependency",
+        "invalid_site",
+        "invalid_timezone",
+        "invalid_timeseries",
+        "invalid_geometry",
+        "modelchain_error",
+        "output_contract_error",
+        "path_leak",
+        "runtime_error"
+      ]
+    },
+    "data_source": {"const": "clear_sky_baseline"},
+    "data_classification": {"const": "synthetic_demo_data"},
+    "pvlib_version": {"type": "string"},
+    "csv_columns": {
+      "type": "array",
+      "prefixItems": [
+        {"const": "timestamp"},
+        {"const": "ghi"},
+        {"const": "dni"},
+        {"const": "dhi"},
+        {"const": "temp_air"},
+        {"const": "wind_speed"},
+        {"const": "poa_global"},
+        {"const": "p_dc"},
+        {"const": "p_ac"}
+      ],
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "row_count": {"type": "integer", "minimum": 1},
+    "site": {"type": "object"},
+    "timeseries": {"type": "object"},
+    "assumptions": {"type": "object"},
+    "metrics": {"type": "object"},
+    "outputs": {"type": "object"},
+    "validation": {"type": "object"}
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/leoyong1983-spec/AI-pvlib-Skill/schemas/input_schema.json",
+  "title": "AI pvlib handoff input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["latitude", "longitude", "timezone", "start", "output_csv"],
+  "properties": {
+    "latitude": {"type": "number", "minimum": -90, "maximum": 90},
+    "longitude": {"type": "number", "minimum": -180, "maximum": 180},
+    "timezone": {"type": "string", "minLength": 1},
+    "start": {"type": "string", "minLength": 1},
+    "periods": {"type": "integer", "minimum": 1},
+    "frequency": {"type": "string", "minLength": 1},
+    "altitude": {"type": "number"},
+    "surface_tilt": {"type": "number", "minimum": 0, "maximum": 90},
+    "surface_azimuth": {"type": "number", "minimum": 0, "maximum": 360},
+    "pdc0": {"type": "number", "exclusiveMinimum": 0},
+    "gamma_pdc": {"type": "number"},
+    "temp_air": {"type": "number"},
+    "wind_speed": {"type": "number", "minimum": 0},
+    "output_csv": {"type": "string", "minLength": 1},
+    "result_json": {"type": "string", "minLength": 1},
+    "validation_json": {"type": "string", "minLength": 1},
+    "data_source": {"const": "clear_sky_baseline"},
+    "data_classification": {"const": "synthetic_demo_data"}
+  }
+}

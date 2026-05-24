@@ -22,8 +22,13 @@ Rules:
 
 - Keep one row per interval start time unless the receiving tool explicitly wants interval end time.
 - Do not silently convert power to energy. If energy is needed, add a separate derived column such as `e_ac_kwh`.
-- Keep clear-sky outputs labeled as baseline data, not measured or forecast weather.
+- Keep clear-sky outputs labeled as `data_source=clear_sky_baseline` and `data_classification=synthetic_demo_data`, not measured or forecast weather.
 - Preserve missing data markers when they represent real data gaps; only fill gaps when the receiving model requires it and record the fill method.
+
+For public handoff, write these sidecars next to the CSV:
+
+- `pvlib_result.json`: machine-readable model assumptions, pvlib version, metrics, output paths, and validation block.
+- `validation_summary.json`: output-contract checks, including column order, row count, timezone presence, negative counts, NaN counts, and path-leak status.
 
 ## PySAM Handoff
 
@@ -60,3 +65,4 @@ Minimum checks before handoff:
 - PV and load profiles align exactly
 - no negative `p_ac` values unless intentionally modeling parasitic consumption
 - power and energy units are not mixed
+- public artifacts contain no local absolute paths or file URIs
