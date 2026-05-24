@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI pvlib"
+  short_description: "pvlib PV modeling and handoff exports."
+  default_prompt: "Use $ai-pvlib-skill to run a pvlib PV generation model and prepare a clean handoff CSV."
